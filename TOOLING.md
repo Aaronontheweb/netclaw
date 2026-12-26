@@ -41,7 +41,6 @@ A `FakeToolExecutor` result does not prove that the real executor accepts those 
 Each mutation config sets `language-version` to `Preview` for Stryker 5.0.0.
 Stryker 5.0.0 embeds a compiler that treats closed classes as preview.
 Without the option, Stryker cannot build a project that has a `closed record`.
-`scripts/run-mutation-gates.sh` refuses a config that does not set it.
 This option applies to mutation compilation. Production uses C# 15.
 The [Stryker 5.0 configuration](https://github.com/stryker-mutator/stryker-net/blob/6e77a3451bac4793e9c839c3ff4055c1b30ca3af/docs/configuration.md#language-version-string) documents the option.
 Stryker 5.1 ignores the option. Before a tool update, prove the new compiler handles every mutation gate.

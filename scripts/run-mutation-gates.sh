@@ -207,11 +207,6 @@ def resolve_run(gate, run):
     command += [*run.get("args", []), "--output", output, "--skip-version-check"]
     tests = Path(root) / "src" / run["tests"]
     need((tests / run["config"]).is_file(), f"the Stryker config is missing: {tests / run['config']}")
-    # Stryker 5.0.0 embeds a compiler that treats closed classes as preview. Without this setting it cannot
-    # build a project that has a `closed record`, and each gate of that project fails with no report.
-    config = json.loads((tests / run["config"]).read_text(encoding="utf-8"))["stryker-config"]
-    need(config.get("language-version") == "Preview",
-         f'the Stryker config must set "language-version" to "Preview": {tests / run["config"]}')
     kept = {k: run.get(k, False) for k in ("freshOutput", "verifySource", "consoleLog", "insideTargets")}
     return kept | {"gate": gate["id"], "run": run["output"], "output": output, "tests": str(tests), "command": command,
                    "skip": run.get("skip", []), "detected": run.get("detected", ["Killed"]), "total": run["total"], "targets": targets}
