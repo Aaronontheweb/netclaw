@@ -225,6 +225,28 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+  mutation-gates-result:
+    # One check name for the branch rule. The name of a matrix check changes
+    # when a group is added or renamed, so a rule cannot list the groups.
+    # `always()` is necessary: without it, GitHub skips this job after a failed
+    # group, and a branch rule accepts a skipped check as passed.
+    name: Mutation Gates
+    needs: mutation-gates
+    if: always() && github.event_name != 'push' && github.repository == 'netclaw-dev/netclaw'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: "Fail unless every mutation gate group passed"
+        env:
+          RESULT: ${{ needs.mutation-gates.result }}
+        run: |
+          if [ "$RESULT" != "success" ]; then
+            echo "::error::The mutation gate groups ended with the result '$RESULT'. Read the failed 'Mutation Gates (group)' jobs."
+            exit 1
+          fi
+          echo "Every mutation gate group passed."
+
   copyright-headers:
     name: Copyright Headers
     if: github.repository == 'netclaw-dev/netclaw'

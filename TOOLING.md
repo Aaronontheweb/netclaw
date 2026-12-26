@@ -62,6 +62,8 @@ The final child gate killed all 62 selected mutants in about four minutes on the
 
 All focused gates run in one job definition, `mutation-gates` in `pr_validation.yml`, on each pull request and merge group. They do not run on `dev` pushes.
 The Linux matrix groups run in parallel with the normal test matrix.
+The `Mutation Gates` job passes only when each group passes. It is the one check name for the `dev` branch rule.
+A group check has the name `Mutation Gates (group)`. Do not put a group name in the branch rule, because the list of groups changes.
 The job timeout is 25 minutes.
 Each Stryker invocation builds the test project and runs the initial test run again. That fixed cost is about 1.5 to 2 minutes per invocation.
 The mutant run itself takes under 1 minute for most spans. Group time is mostly the sum of the invocations of its gates.
